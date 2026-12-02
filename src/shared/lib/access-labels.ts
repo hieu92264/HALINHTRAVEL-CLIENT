@@ -7,6 +7,7 @@ const groups: Record<string, string> = {
   drivers: 'Tài xế',
   routes: 'Tuyến đường',
   'expense-types': 'Loại chi phí',
+  vehicles: 'Xe',
   'worker-vehicles': 'Xe chạy công nhân',
   'tourist-vehicles': 'Xe chạy du lịch',
   receipts: 'Phiếu thu',

@@ -8,6 +8,8 @@ import {
 
 describe('Nhãn quyền và vai trò', () => {
   it('hiển thị tên quyền và nhóm quyền hệ thống bằng tiếng Việt', () => {
+    expect(permissionGroupLabel('vehicles')).toBe('Xe')
+    expect(permissionLabel('vehicles.view')).toBe('Xem xe')
     expect(permissionGroupLabel('worker-vehicles')).toBe('Xe chạy công nhân')
     expect(permissionLabel('customers.view')).toBe('Xem khách hàng')
     expect(permissionLabel('driver-advances.manage')).toBe('Quản lý tạm ứng tài xế')
