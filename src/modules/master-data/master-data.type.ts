@@ -24,12 +24,8 @@ export interface Partner extends BaseEntity {
   type: PartnerTypeEnum
   name: string
   phone: string | null
-  email: string | null
   cccd: string | null
-  tax_code: string | null
   address: string | null
-  bank_name: string | null
-  bank_account: string | null
   opening_balance: number
 }
 
