@@ -71,13 +71,6 @@ export const partnerColumns: DataGridColumnDef<Partner>[] = [
     meta: { label: 'Số điện thoại', filterPlaceholder: 'Số điện thoại...' },
   },
   {
-    accessorKey: 'tax_code',
-    header: 'Mã số thuế',
-    cell: ({ row }) => row.original.tax_code || '—',
-    width: 150,
-    meta: { label: 'Mã số thuế', filterPlaceholder: 'Mã số thuế...' },
-  },
-  {
     accessorKey: 'address',
     header: 'Địa chỉ',
     cell: ({ row }) => row.original.address || '—',

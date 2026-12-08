@@ -65,16 +65,6 @@
           </FormItem>
         </FormField>
 
-        <FormField v-slot="{ componentField }" name="email">
-          <FormItem>
-            <FormLabel>Email</FormLabel>
-            <FormControl>
-              <Input type="email" placeholder="contact@example.com" v-bind="componentField" />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        </FormField>
-
         <FormField v-slot="{ componentField }" name="cccd">
           <FormItem>
             <FormLabel>CCCD</FormLabel>
@@ -85,41 +75,11 @@
           </FormItem>
         </FormField>
 
-        <FormField v-slot="{ componentField }" name="tax_code">
-          <FormItem>
-            <FormLabel>Mã số thuế</FormLabel>
-            <FormControl>
-              <Input placeholder="0202xxxxxx" v-bind="componentField" />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        </FormField>
-
         <FormField v-slot="{ componentField }" name="address">
           <FormItem class="sm:col-span-2">
             <FormLabel>Địa chỉ</FormLabel>
             <FormControl>
               <Input placeholder="Hải Phòng" v-bind="componentField" />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        </FormField>
-
-        <FormField v-slot="{ componentField }" name="bank_name">
-          <FormItem>
-            <FormLabel>Tên ngân hàng</FormLabel>
-            <FormControl>
-              <Input placeholder="Vietcombank" v-bind="componentField" />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        </FormField>
-
-        <FormField v-slot="{ componentField }" name="bank_account">
-          <FormItem>
-            <FormLabel>Số tài khoản</FormLabel>
-            <FormControl>
-              <Input placeholder="0123456789" v-bind="componentField" />
             </FormControl>
             <FormMessage />
           </FormItem>
@@ -204,12 +164,8 @@ const partnerFieldKeys = [
   'type',
   'name',
   'phone',
-  'email',
   'cccd',
-  'tax_code',
   'address',
-  'bank_name',
-  'bank_account',
   'opening_balance',
 ] as const
 
@@ -218,12 +174,8 @@ function getFormValues(partner?: Partner | null) {
     type: partner?.type ?? PartnerTypeEnum.OTHER,
     name: partner?.name ?? '',
     phone: partner?.phone ?? null,
-    email: partner?.email ?? null,
     cccd: partner?.cccd ?? null,
-    tax_code: partner?.tax_code ?? null,
     address: partner?.address ?? null,
-    bank_name: partner?.bank_name ?? null,
-    bank_account: partner?.bank_account ?? null,
     opening_balance: partner?.opening_balance ?? 0,
     is_active: false,
   }

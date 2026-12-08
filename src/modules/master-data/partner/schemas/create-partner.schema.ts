@@ -11,19 +11,6 @@ const nullableText = (maxLength: number, label: string) =>
     z.string().max(maxLength, { message: `${label} không được vượt quá ${maxLength} ký tự` }).nullable(),
   )
 
-const nullableEmail = z.preprocess(
-  (value) => {
-    if (typeof value !== 'string') return value
-
-    return value.trim() || null
-  },
-  z
-    .string()
-    .email({ message: 'Email không hợp lệ' })
-    .max(255, { message: 'Email không được vượt quá 255 ký tự' })
-    .nullable(),
-)
-
 export const openingBalanceSchema = z.preprocess(
   (value) => {
     if (typeof value !== 'string' || !value.trim()) return value
@@ -46,12 +33,8 @@ export const partnerFieldsSchema = z.object({
     .min(1, { message: 'Tên đối tác không được để trống' })
     .max(255, { message: 'Tên đối tác không được vượt quá 255 ký tự' }),
   phone: nullableText(20, 'Số điện thoại'),
-  email: nullableEmail,
   cccd: nullableText(20, 'CCCD'),
-  tax_code: nullableText(30, 'Mã số thuế'),
   address: nullableText(500, 'Địa chỉ'),
-  bank_name: nullableText(255, 'Tên ngân hàng'),
-  bank_account: nullableText(100, 'Số tài khoản'),
   opening_balance: openingBalanceSchema.default(0),
 })
 
